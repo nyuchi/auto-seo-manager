@@ -39,7 +39,7 @@ jobs:
       github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' &&
        github.event.workflow_run.event == 'push')
-    uses: nyuchi/.github/.github/workflows/reusable-auto-tag.yml@0e026639ad69fef58704e114e1db4401a1c5f0ba  # v0.18.0
+    uses: nyuchi/.github/.github/workflows/reusable-auto-tag.yml@2c325ee3106eea96400cfd14c920249beb8097ea  # v0.44.0
     with:
       version-command: "grep -m1 \"define('AUTO_SEO_VERSION'\" auto-seo-manager.php | sed -E \"s/.*'([0-9.]+)'.*/\\1/\""
       bump: ${{ inputs.bump || '' }}
