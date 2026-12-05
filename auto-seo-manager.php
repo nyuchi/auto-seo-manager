@@ -5,7 +5,7 @@
  * Description: SEO, metadata, and database cleaning and editing. Automates Yoast SEO fields, reports what is costing the database, and exposes the lot to the REST API and to MCP clients. By Nyuchi Web Services.
  * Version: 1.10.0
  * Author: Nyuchi Web Services
- * Author URI: https://nyuchi.com
+ * Author URI: https://www.nyuchi.com
  * Developer: Bryan Fawcett (@bryanfawcett)
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html

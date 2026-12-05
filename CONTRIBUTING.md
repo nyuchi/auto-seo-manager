@@ -1,6 +1,6 @@
 # Contributing to Auto SEO Manager
 
-**Developed by [Nyuchi Web Services](https://nyuchi.com)**  
+**Developed by [Nyuchi Web Services](https://www.nyuchi.com)**  
 **Lead Developer**: Bryan Fawcett ([@bryanfawcett](https://github.com/bryanfawcett))
 
 Thank you for your interest in contributing to Auto SEO Manager! This document provides guidelines and information for contributors.

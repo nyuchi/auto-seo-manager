@@ -204,7 +204,7 @@ class AutoSEOUpdater {
             'name'          => 'Nyuchi WordPress Optimization',
             'slug'          => dirname($this->basename),
             'version'       => $release['version'],
-            'author'        => '<a href="https://nyuchi.com">Nyuchi Web Services</a>',
+            'author'        => '<a href="https://www.nyuchi.com">Nyuchi Web Services</a>',
             'homepage'      => $release['url'],
             'requires_php'  => '8.2',
             'last_updated'  => $release['published'],
