@@ -31,7 +31,9 @@ if (!defined('ABSPATH')) {
 
 class AutoSEOUpdater {
 
-    const REPO       = 'nyuchi/auto-seo-manager';
+    const REPO        = 'nyuchi/auto-seo-manager';
+    const RENAMED_REPO = 'nyuchi/wordpress-optimization';
+    const REPO_ID     = 988383875;
     const CACHE_KEY  = 'auto_seo_release_check';
     const CACHE_TTL  = 6 * HOUR_IN_SECONDS;
 
@@ -60,6 +62,21 @@ class AutoSEOUpdater {
 
     protected function repo() {
         return apply_filters('auto_seo_updater_repo', self::REPO);
+    }
+
+    /**
+     * The WordPress package keeps its legacy basename. The official release
+     * feed uses the repository's stable GitHub ID, independent of its name.
+     * A configured third-party feed continues to use its own repository path.
+     */
+    protected function release_endpoint() {
+        $repo = $this->repo();
+
+        if (self::REPO === $repo || self::RENAMED_REPO === $repo) {
+            return 'https://api.github.com/repositories/' . self::REPO_ID . '/releases/latest';
+        }
+
+        return 'https://api.github.com/repos/' . $repo . '/releases/latest';
     }
 
     protected function token() {
@@ -98,7 +115,7 @@ class AutoSEOUpdater {
         }
 
         $response = wp_remote_get(
-            'https://api.github.com/repos/' . $this->repo() . '/releases/latest',
+            $this->release_endpoint(),
             $args
         );
 
@@ -263,7 +280,20 @@ class AutoSEOUpdater {
             return false;
         }
 
-        return 0 === strpos($parts['path'], '/repos/' . $this->repo() . '/');
+        $repo = $this->repo();
+        if (self::REPO !== $repo && self::RENAMED_REPO !== $repo) {
+            return 0 === strpos($parts['path'], '/repos/' . $repo . '/');
+        }
+
+        // The official feed can return named asset URLs on either side of
+        // the rename. Keep authorization narrowly scoped to release assets.
+        foreach (array('/repos/' . self::REPO, '/repos/' . self::RENAMED_REPO, '/repositories/' . self::REPO_ID) as $prefix) {
+            if (1 === preg_match('~^' . preg_quote($prefix, '~') . '/releases/assets/[0-9]+$~D', $parts['path'])) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

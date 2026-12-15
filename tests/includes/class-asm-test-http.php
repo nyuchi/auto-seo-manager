@@ -125,7 +125,7 @@ class ASM_Test_HTTP {
      * @return string
      */
     public static function latest_url() {
-        return 'https://api.github.com/repos/' . ASM_TEST_REPO . '/releases/latest';
+        return 'https://api.github.com/repositories/988383875/releases/latest';
     }
 
     /**

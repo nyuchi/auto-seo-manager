@@ -419,6 +419,43 @@ class UpdaterTest extends WP_UnitTestCase {
         $this->assertSame(ASM_Test_HTTP::asset_api_url(), $result->response[ASM_TEST_PLUGIN]->package);
     }
 
+    public function test_official_asset_urls_survive_the_repository_rename() {
+        add_filter('auto_seo_updater_token', function () {
+            return 'synthetic-rename-token';
+        });
+
+        foreach (array(
+            'https://api.github.com/repos/nyuchi/auto-seo-manager/releases/assets/42',
+            'https://api.github.com/repos/nyuchi/wordpress-optimization/releases/assets/42',
+            'https://api.github.com/repositories/988383875/releases/assets/42',
+        ) as $url) {
+            $this->assertSame('Bearer synthetic-rename-token', $this->headers_sent_to($url)['Authorization']);
+        }
+
+        $this->assertArrayNotHasKey('Authorization', $this->headers_sent_to(
+            'https://api.github.com/repositories/988383876/releases/assets/42'
+        ));
+        $this->assertArrayNotHasKey('Authorization', $this->headers_sent_to(
+            'https://api.github.com/repos/nyuchi/wordpress-optimization/issues'
+        ));
+    }
+
+    public function test_custom_release_feed_keeps_its_own_repository_endpoint() {
+        $filter = function () {
+            return 'example/private-fork';
+        };
+        add_filter('auto_seo_updater_repo', $filter);
+        try {
+            $url = 'https://api.github.com/repos/example/private-fork/releases/latest';
+            ASM_Test_HTTP::on($url, ASM_Test_HTTP::response('{"message":"not found"}', 404));
+            $this->updater()->inject_update(new stdClass());
+            $this->assertCount(1, ASM_Test_HTTP::requests_to($url));
+            $this->assertCount(0, ASM_Test_HTTP::requests_to(ASM_Test_HTTP::latest_url()));
+        } finally {
+            remove_filter('auto_seo_updater_repo', $filter);
+        }
+    }
+
     public static function urls_that_must_never_see_the_token() {
         $repo = ASM_TEST_REPO;
 
