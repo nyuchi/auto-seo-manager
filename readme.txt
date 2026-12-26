@@ -4,7 +4,7 @@ Tags: seo, database, cleanup, metadata, automation
 Requires at least: 5.0
 Tested up to: 7.0
 Requires PHP: 8.2
-Stable tag: 1.10.0
+Stable tag: 1.11.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -117,6 +117,10 @@ telemetry or usage ping. To hide the star count, add
 `auto_seo_show_star_count` filter.
 
 == Changelog ==
+
+= 1.11.0 =
+* Fix: the WordPress updater keeps finding new releases after the repository rename.
+* Fix: the plugin links to https://www.nyuchi.com as its primary site.
 
 = 1.10.0 =
 * Important: while Yoast SEO, Rank Math, All in One SEO or SEOPress is active, the plugin
