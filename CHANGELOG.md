@@ -12,6 +12,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.11.0] - 2026-12-26
+
+This release carries the fixes merged since 1.10.0. Its version number was
+not raised when they merged, so the automatic release tag failed on every
+merge from 2026-11-28 until this one.
+
+### Fixed
+
+- The WordPress updater keeps finding new releases after the repository
+  rename (#62).
+- The plugin links to <https://www.nyuchi.com> as its primary site (#59).
+
 ### Changed — staging wording removed (2026-11-28)
 
 The release workflow comments, AGENTS.md and CONTRIBUTING.md no longer describe a `staging` branch; the repo is trunk-based. No behaviour changes.
