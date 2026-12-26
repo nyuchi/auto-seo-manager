@@ -22,7 +22,7 @@ merge from 2026-11-28 until this one.
 
 - The WordPress updater keeps finding new releases after the repository
   rename (#62).
-- The plugin links to https://www.nyuchi.com as its primary site (#59).
+- The plugin links to <https://www.nyuchi.com> as its primary site (#59).
 
 ### Changed — staging wording removed (2026-11-28)
 
